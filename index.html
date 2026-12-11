@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hendi Achwaq - Ingénieure en Informatique</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+/* ===== Photo des cartes projets ===== */
+.project-img {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+    background: #2a0e4a;
+}
+
+.project-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.project-card:hover .project-img img {
+    transform: scale(1.06);
+}
+
+.project-img.gallery-trigger {
+    cursor: pointer;
+}
+
+.gallery-badge {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    font-size: 0.8rem;
+    pointer-events: none;
+}
+
+/* ===== Lightbox ===== */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 5, 20, 0.94);
+    padding: 64px 70px 70px;
+    box-sizing: border-box;
+}
+
+.lightbox.open {
+    display: flex;
+    animation: lightbox-fade 0.25s ease;
+}
+
+@keyframes lightbox-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.lightbox-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 20px;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+}
+
+.lightbox-title {
+    flex: 1;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.lightbox-counter {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.lightbox-close {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 2.2rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 6px;
+}
+
+.lightbox-viewport {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    touch-action: pan-y;
+}
+
+.lightbox-track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.4s ease;
+    will-change: transform;
+}
+
+.lightbox-track.dragging {
+    transition: none;
+}
+
+.lightbox-slide {
+    flex: 0 0 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox-slide img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.lightbox-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 46px;
+    height: 46px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.lightbox-arrow:hover {
+    background: rgba(139, 92, 246, 0.85);
+}
+
+.lightbox-arrow.prev { left: 12px; }
+.lightbox-arrow.next { right: 12px; }
+
+.lightbox-dots {
+    position: absolute;
+    bottom: 22px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.lightbox-dots button {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.lightbox-dots button.active {
+    background: #8b5cf6;
+    transform: scale(1.3);
+}
+
+@media (max-width: 600px) {
+    .lightbox {
+        padding: 60px 10px 60px;
+    }
+    .lightbox-arrow {
+        width: 38px;
+        height: 38px;
+    }
+    .lightbox-arrow.prev { left: 4px; }
+    .lightbox-arrow.next { right: 4px; }
+}
+
+/* ===== Correctif : captures ajustées dans la carte ===== */
+.projects-grid .project-card .project-img {
+    position: relative !important;
+    height: 220px !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    display: block !important;
+}
+.projects-grid .project-card .project-img img {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    object-fit: cover !important;
+    object-position: top center !important;
+}
+
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="logo">
+            <span class="logo-icon">&lt;/&gt;</span>
+            <div class="logo-text">
+                <h2>Hendi Achwaq</h2>
+                <p>Ingénieure en Informatique</p>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#accueil" class="active">Accueil</a></li>
+                <li><a href="#apropos">À propos</a></li>
+                <li><a href="#competences">Compétences</a></li>
+                <li><a href="#experience">Expérience</a></li>
+                <li><a href="#projets">Projets</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="theme-toggle">
+            <i class="fa-solid fa-sun"></i>
+            <i class="fa-solid fa-moon"></i>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <div class="hero-content">
+            <span class="greeting">Bonjour 👋</span>
+            <h1>Je suis <br><span class="highlight">Hendi Achwaq</span></h1>
+            <h2>Ingénieure en Informatique</h2>
+            <p>Passionnée par le développement logiciel, les réseaux et les solutions digitales. Je transforme des idées en projets concrets.</p>
+
+            <div class="hero-buttons">
+                <a href="#projets" class="btn primary"><i class="fa-solid fa-arrow-right"></i> Voir mes projets</a>
+                <a href="#contact" class="btn secondary"><i class="fa-regular fa-envelope"></i> Me contacter</a>
+            </div>
+
+            <div class="tech-stack">
+                <div class="tech-item"><i class="fa-brands fa-python"></i><span>Python</span></div>
+                <div class="tech-item"><i class="fa-brands fa-java"></i><span>Java</span></div>
+                <div class="tech-item"><i class="fa-solid fa-c"></i><span>C</span></div>
+                <div class="tech-item"><i class="fa-brands fa-html5"></i><span>HTML</span></div>
+                <div class="tech-item"><i class="fa-brands fa-css3-alt"></i><span>CSS</span></div>
+                <div class="tech-item"><i class="fa-brands fa-js"></i><span>JavaScript</span></div>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <!-- Replace this image source with your actual illustration -->
+            <img src="myimage.png" alt="Hendi Achwaq">
+
+            <!-- Decorative elements mimicking the design -->
+            <div class="floating-code">
+                <pre>
+def dream():
+  return {
+    "develop": True,
+    "Learn": True,
+    "success": True
+  }
+                </pre>
+            </div>
+
+        </div>
+
+        <div class="scroll-indicator">
+            <i class="fa-solid fa-computer-mouse"></i>
+            <span>Scroll<br>pour découvrir</span>
+        </div>
+    </section>
+
+    <!-- À propos / Profile Section -->
+    <section id="apropos" class="section">
+        <h2 class="section-title">À propos de moi</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <p>Titulaire d'un <strong>Master en Informatique – Réseaux et Systèmes Distribués</strong>, avec des compétences en développement logiciel, réseaux, systèmes et bases de données. Sérieuse, autonome et organisée, je souhaite intégrer une entreprise dans le domaine de l'informatique.</p>
+                <div class="cv-download">
+                    <!-- Placez le fichier CV_Hendi_Achwaq.pdf dans le même dossier que ce fichier index.html -->
+                    <a href="CV_Hendi_Achwaq.pdf" download="CV_Hendi_Achwaq.pdf" class="btn primary"><i class="fa-solid fa-download"></i> Télécharger mon CV</a>
+                </div>
+            </div>
+            <div class="about-details">
+                <div class="detail-card">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <h3>Éducation</h3>
+                    <p><strong>Master Informatique</strong><br>Réseaux et Systèmes Distribués (2023-2025)</p>
+                    <p><strong>Licence Informatique</strong><br>Université Oran 1 Ahmed Ben Bella (2020-2023)</p>
+                </div>
+                <div class="detail-card">
+                    <i class="fa-solid fa-language"></i>
+                    <h3>Langues</h3>
+                    <p>Arabe : Langue maternelle</p>
+                    <p>Français : Bien</p>
+                    <p>Anglais : Bien</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compétences Section -->
+    <section id="competences" class="section">
+        <h2 class="section-title">Mes Compétences</h2>
+        <div class="skills-container">
+            <div class="skill-category">
+                <h3>Programmation & Web</h3>
+                <div class="skill-tags">
+                    <span>Python</span>
+                    <span>C</span>
+                    <span>Java</span>
+                    <span>HTML/CSS</span>
+                    <span>JavaScript</span>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3>Design & Outils</h3>
+                <div class="skill-tags">
+                    <span>Design UI/UX</span>
+                    <span>Word</span>
+                    <span>Excel</span>
+                    <span>PowerPoint</span>
+                    <span>Gestion de bases de données</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expérience Section -->
+    <section id="experience" class="section">
+        <h2 class="section-title">Mon Expérience</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Développement informatique – Freelance</h3>
+                    <span class="date">Depuis 2023</span>
+                    <ul>
+                        <li>Développement de logiciels de gestion</li>
+                        <li>Création de sites web et sites e-commerce</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Développeuse informatique – Projet Otrouja</h3>
+                    <span class="date">Projet</span>
+                    <ul>
+                        <li>Développement d'un logiciel de gestion pour une association et une école privée</li>
+                        <li>Gestion des données et adaptation aux besoins de l'établissement</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Enseignante remplaçante en mathématiques</h3>
+                    <span class="date">3 Mois</span>
+                    <p>Lycée Zaazaa Abderrahmane – Oran</p>
+                    <ul>
+                        <li>Préparation et correction des évaluations</li>
+                        <li>Suivi et accompagnement des élèves</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projets Section -->
+    <section id="projets" class="section">
+        <h2 class="section-title">Mes Projets</h2>
+        <div class="projects-grid">
+
+            <!-- Projet 1 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="Otrouja%20Logiciel%20Scolaire.png" alt="Capture du logiciel de gestion scolaire Otrouja" loading="lazy">
+                </div>
+                <div class="project-info">
+                    <h3>Logiciel de Gestion Scolaire</h3>
+                    <p>Développement d'une application complète pour la gestion des données d'une école privée (Projet Otrouja).</p>
+                    <a href="https://www.loom.com/share/fe8984d9518e4c1b8426f9087da17691" class="project-link" target="_blank" rel="noopener">Voir le projet <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Projet : Gestion des Pièces Automobiles (galerie avec défilement) -->
+            <div class="project-card" data-gallery="logiciel%20connection.png, logiciel%20tableau%20de%20bord.png, logiciel%20achat.png, logiciel%20rapport.png" data-gallery-title="Gestion des Pièces Automobiles">
+                <div class="project-img gallery-trigger" role="button" tabindex="0" aria-label="Voir les captures de Gestion des Pièces Automobiles">
+                    <img src="logiciel%20tableau%20de%20bord.png" alt="Capture du logiciel de gestion des pièces automobiles" loading="lazy">
+                    <span class="gallery-badge"><i class="fa-regular fa-images"></i> <span class="gallery-count"></span></span>
+                </div>
+                <div class="project-info">
+                    <h3>Gestion des Pièces Automobiles</h3>
+                    <p>Logiciel de bureau (Python, Tkinter, SQLite) pour gérer achats, ventes, fournisseurs et crédits, en français et en arabe.</p>
+                    <a href="#" class="project-link gallery-trigger">Voir les captures <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Projet 2 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="boutique%20online%20bijoux.png" alt="Capture du site e-commerce" loading="lazy">
+                </div>
+                <div class="project-info">
+                    <h3>Site E-commerce</h3>
+                    <p>Création d'une plateforme de vente en ligne avec gestion de panier et intégration de paiement.</p>
+                    <a href="https://akiraaaaa226.github.io/bijoux/" class="project-link" target="_blank" rel="noopener">Voir le projet <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Projet 3 -->
+            <div class="project-card">
+                <div class="project-img" style="background: linear-gradient(45deg, #8b5cf6, #d946ef);"></div>
+                <div class="project-info">
+                    <h3>Application Web de Gestion</h3>
+                    <p>Système de gestion pour association permettant le suivi des membres et des événements.</p>
+                    <a href="#" class="project-link">Voir le projet <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <h2 class="section-title">Me Contacter</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <h4>Téléphone</h4>
+                        <p>0541 31 95 80</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div>
+                        <h4>Email</h4>
+                        <p>achwaqhendi@gmail.com</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <h4>Localisation</h4>
+                        <p>AADL 3000 Logement Hassi Messerghin, Oran</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FORM WITH FORMSPREE -->
+            <form id="contactForm" class="contact-form" action="https://formspree.io/f/xbglroqj" method="POST">
+                <div class="input-group">
+                    <input type="text" id="name" name="name" placeholder="Votre Nom" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="email" name="email" placeholder="Votre Email" required>
+                </div>
+                <div class="input-group">
+                    <textarea id="message" name="message" rows="5" placeholder="Votre Message" required></textarea>
+                </div>
+                <button type="submit" class="btn primary">Envoyer le message <i class="fa-solid fa-paper-plane"></i></button>
+                <div id="form-message" class="form-message"></div>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 Hendi Achwaq. Tous droits réservés.</p>
+    </footer>
+
+    <!-- Lightbox / Galerie de captures -->
+    <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Galerie de captures">
+        <div class="lightbox-top">
+            <span class="lightbox-title"></span>
+            <span class="lightbox-counter"></span>
+            <button type="button" class="lightbox-close" aria-label="Fermer">&times;</button>
+        </div>
+        <button type="button" class="lightbox-arrow prev" aria-label="Capture précédente"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="lightbox-viewport">
+            <div class="lightbox-track"></div>
+        </div>
+        <button type="button" class="lightbox-arrow next" aria-label="Capture suivante"><i class="fa-solid fa-chevron-right"></i></button>
+        <div class="lightbox-dots"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+(function () {
+    'use strict';
+
+    var lightbox = document.getElementById('lightbox');
+    if (!lightbox) return;
+
+    var track = lightbox.querySelector('.lightbox-track');
+    var viewport = lightbox.querySelector('.lightbox-viewport');
+    var dotsBox = lightbox.querySelector('.lightbox-dots');
+    var titleEl = lightbox.querySelector('.lightbox-title');
+    var counterEl = lightbox.querySelector('.lightbox-counter');
+    var prevBtn = lightbox.querySelector('.prev');
+    var nextBtn = lightbox.querySelector('.next');
+    var closeBtn = lightbox.querySelector('.lightbox-close');
+
+    var images = [];
+    var current = 0;
+    var lastFocused = null;
+
+    function parseImages(card) {
+        return (card.getAttribute('data-gallery') || '')
+            .split(',')
+            .map(function (s) { return s.trim(); })
+            .filter(Boolean);
+    }
+
+    // Affiche le nombre de captures sur chaque carte
+    document.querySelectorAll('[data-gallery]').forEach(function (card) {
+        var count = card.querySelector('.gallery-count');
+        if (count) count.textContent = parseImages(card).length + ' captures';
+    });
+
+    function render() {
+        track.innerHTML = '';
+        dotsBox.innerHTML = '';
+        images.forEach(function (src, i) {
+            var slide = document.createElement('div');
+            slide.className = 'lightbox-slide';
+            var img = document.createElement('img');
+            img.src = src;
+            img.alt = 'Capture ' + (i + 1);
+            img.draggable = false;
+            slide.appendChild(img);
+            track.appendChild(slide);
+
+            var dot = document.createElement('button');
+            dot.type = 'button';
+            dot.setAttribute('aria-label', 'Aller à la capture ' + (i + 1));
+            dot.addEventListener('click', function () { goTo(i); });
+            dotsBox.appendChild(dot);
+        });
+    }
+
+    function update() {
+        track.style.transform = 'translateX(' + (-current * 100) + '%)';
+        counterEl.textContent = (current + 1) + ' / ' + images.length;
+        Array.prototype.forEach.call(dotsBox.children, function (d, i) {
+            d.classList.toggle('active', i === current);
+        });
+        var single = images.length < 2;
+        prevBtn.style.display = single ? 'none' : '';
+        nextBtn.style.display = single ? 'none' : '';
+        dotsBox.style.display = single ? 'none' : '';
+    }
+
+    function goTo(index) {
+        if (!images.length) return;
+        current = (index + images.length) % images.length; // boucle infinie
+        update();
+    }
+
+    function open(card, startIndex) {
+        images = parseImages(card);
+        if (!images.length) return;
+        titleEl.textContent = card.getAttribute('data-gallery-title') || '';
+        lastFocused = document.activeElement;
+        render();
+        track.classList.add('dragging');
+        current = startIndex || 0;
+        update();
+        // réactive l'animation après le placement initial
+        requestAnimationFrame(function () { track.classList.remove('dragging'); });
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+    }
+
+    function close() {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastFocused && lastFocused.focus) lastFocused.focus();
+    }
+
+    // Ouvrir : clic sur la photo ou sur le lien "Voir les captures"
+    document.querySelectorAll('[data-gallery] .gallery-trigger').forEach(function (trigger) {
+        var card = trigger.closest('[data-gallery]');
+        trigger.addEventListener('click', function (e) {
+            e.preventDefault();
+            open(card, 0);
+        });
+        trigger.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                open(card, 0);
+            }
+        });
+    });
+
+    prevBtn.addEventListener('click', function () { goTo(current - 1); });
+    nextBtn.addEventListener('click', function () { goTo(current + 1); });
+    closeBtn.addEventListener('click', close);
+
+    // Clic sur le fond sombre = fermer
+    lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox || e.target.classList.contains('lightbox-slide')) close();
+    });
+
+    // Clavier : flèches + Échap
+    document.addEventListener('keydown', function (e) {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowLeft') goTo(current - 1);
+        else if (e.key === 'ArrowRight') goTo(current + 1);
+    });
+
+    // Glisser au doigt ou à la souris
+    var startX = 0, deltaX = 0, dragging = false;
+
+    function dragStart(x) {
+        if (images.length < 2) return;
+        dragging = true;
+        startX = x;
+        deltaX = 0;
+        track.classList.add('dragging');
+    }
+
+    function dragMove(x) {
+        if (!dragging) return;
+        deltaX = x - startX;
+        var percent = (deltaX / viewport.offsetWidth) * 100;
+        track.style.transform = 'translateX(' + (-current * 100 + percent) + '%)';
+    }
+
+    function dragEnd() {
+        if (!dragging) return;
+        dragging = false;
+        track.classList.remove('dragging');
+        var threshold = viewport.offsetWidth * 0.15;
+        if (deltaX > threshold) goTo(current - 1);
+        else if (deltaX < -threshold) goTo(current + 1);
+        else update();
+    }
+
+    viewport.addEventListener('touchstart', function (e) { dragStart(e.touches[0].clientX); }, { passive: true });
+    viewport.addEventListener('touchmove', function (e) { dragMove(e.touches[0].clientX); }, { passive: true });
+    viewport.addEventListener('touchend', dragEnd);
+
+    viewport.addEventListener('mousedown', function (e) { e.preventDefault(); dragStart(e.clientX); });
+    window.addEventListener('mousemove', function (e) { dragMove(e.clientX); });
+    window.addEventListener('mouseup', dragEnd);
+})();
+
+    </script>
+</body>
+</html>
